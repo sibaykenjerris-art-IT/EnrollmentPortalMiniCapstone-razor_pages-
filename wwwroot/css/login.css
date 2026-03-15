@@ -1,0 +1,122 @@
+﻿/* Body & layout */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: linear-gradient(120deg,#111,#1b1b1b);
+    font-family: Arial;
+    color: white;
+    padding-top: 100px; /* give space for full lamp */
+}
+
+.container {
+    display: flex;
+    align-items: flex-start;
+    gap: 120px;
+}
+
+#toggle {
+    display: none;
+}
+
+/* Lamp container */
+.lamp {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Lampshade */
+.shade {
+    width: 220px;
+    height: 100px;
+    background: #e8e8e8;
+    border-radius: 150px 150px 40px 40px;
+    transition: 0.4s;
+    box-shadow: 0 0 20px rgba(255,255,200,0.3);
+}
+
+/* Pole */
+.pole {
+    width: 14px;
+    height: 160px;
+    background: #e8e8e8;
+}
+
+/* Base */
+.base {
+    width: 200px;
+    height: 20px;
+    background: #e8e8e8;
+    border-radius: 12px;
+}
+
+/* Pull switch aligned per image */
+.switch {
+    position: absolute;
+    top: 95px; /* slightly downward */
+    right: 15px; /* slightly left from edge */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.wire {
+    width: 2px;
+    height: 75px; /* realistic length to stay inside lamp */
+    background: #777;
+}
+
+.ball {
+    width: 14px;
+    height: 14px;
+    background: #ffb86b;
+    border-radius: 50%;
+    margin-top: 4px;
+}
+
+/* Login panel */
+.login {
+    width: 300px;
+    padding: 35px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: scale(0.9);
+    transition: 0.4s;
+}
+
+    .login input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0 18px 0;
+        border: none;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.1);
+        color: white;
+    }
+
+    .login button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #444;
+        color: white;
+    }
+
+/* Lamp light ON */
+#toggle:checked ~ .lamp .shade {
+    background: white;
+    box-shadow: 0 0 90px rgba(255,255,200,0.9);
+}
+
+#toggle:checked ~ .login {
+    opacity: 1;
+    transform: scale(1);
+}

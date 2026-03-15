@@ -1,0 +1,135 @@
+﻿@page
+@model EnrollmentPortalRazor.Pages.IndexModel
+@{
+    ViewData["Title"] = "Enrollment Portal (Razor Pages)";
+    <!-- (new code written) -->
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Enrollment Portal (Razor Pages)</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <h1>Portal Online Enrollment System</h1>
+
+        <div class="container">
+
+            <h2>Student Enrollment Form</h2>
+
+            <form method="post">
+                <!-- (new code written) -->
+
+                <div class="form-group">
+
+                    <label>Student Name</label>
+
+                    <input type="text" asp-for="Student.Name" placeholder="Enter your full name" required>   <!-- (new code written) -->
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input type="email" asp-for="Student.Email" placeholder="Enter your email" required>   <!-- (new code written) -->
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Contact Number</label>
+
+                    <input type="text" asp-for="Student.Contact" placeholder="09xxxxxxxxx" required>   <!-- (new code written) -->
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Course</label>
+
+                    <select asp-for="Student.Course" required>
+                        <!-- (new code written) -->
+
+                        <option value="">Select Course</option>
+
+                        <option value="cs">Computer Science</option>
+
+                        <option value="ba">Business Administration</option>
+
+                        <option value="it">Bachelor of Science in Information Technology</option>
+
+                        <option value="edu">Bachelor of Education</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Year Level</label>
+
+                    <select asp-for="Student.Year" required>
+                        <!-- (new code written) -->
+
+                        <option value="">Select Year Level</option>
+
+                        <option value="1">1st Year</option>
+
+                        <option value="2">2nd Year</option>
+
+                        <option value="3">3rd Year</option>
+
+                        <option value="4">4th Year</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Address</label>
+
+<textarea asp-for="Student.Address" placeholder="Enter address" rows="3" required></textarea>   <!-- (new code written) -->
+
+                </div>
+
+                <button type="submit">Enroll Now</button>
+
+            </form>
+
+            <!-- SUCCESS MESSAGE -->
+            <!-- (new code written) -->
+            @if (Model.Message != null)
+
+            {
+
+                <p>@Model.Message</p>
+
+            }
+
+            <p class="footer-text">
+
+                © 2026 Online Enrollment System
+
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

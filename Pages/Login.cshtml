@@ -1,0 +1,51 @@
+﻿@page
+@model EnrollmentPortalRazor.Pages.LoginModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Lamp Login</title>
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <input type="checkbox" id="toggle">
+
+        <div class="lamp">
+            <div class="shade"></div>
+            <div class="pole"></div>
+            <div class="base"></div>
+
+            <label for="toggle" class="switch">
+                <div class="wire"></div>
+                <div class="ball"></div>
+            </label>
+        </div>
+
+        <div class="login">
+
+            <h2>Welcome</h2>
+
+            <form method="post">
+
+                @Html.AntiForgeryToken()   <!-- (new code written) -->
+
+                <label>Username</label>
+                <input asp-for="Username" />
+
+                <label>Password</label>
+                <input asp-for="Password" type="password" />
+
+                <button type="submit">Sign In</button>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
